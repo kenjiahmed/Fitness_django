@@ -1,0 +1,10 @@
+{
+  "name": "PulseGym",
+  "short_name": "PulseGym",
+  "start_url": "/ui/",
+  "display": "standalone",
+  "background_color": "#193a65",
+  "theme_color": "#17253f",
+  "description": "A focused fitness companion for PulseGym members.",
+  "icons": [{"src": "/static/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

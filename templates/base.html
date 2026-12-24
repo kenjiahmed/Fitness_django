@@ -1,0 +1,31 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" data-theme="light" x-data="glassApp()" :data-theme="theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253f">
+  <link rel="manifest" href="/manifest.json">
+  <title>{% block title %}PulseGym{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/glass.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="app-shell">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar glass glass-sm">
+    <a class="brand" href="{% if request.user.is_authenticated %}/dashboard/{% else %}/{% endif %}"><span class="brand-mark">P</span><span>Pulse<span class="brand-soft">Gym</span></span></a>
+    {% if request.user.is_authenticated %}<nav class="topnav" aria-label="Primary navigation"><a class="nav-link {% if request.path == '/ui/' %}active{% endif %}" href="/ui/">{% trans "Components" %}</a><a class="nav-link {% if request.path|slice:':11' == '/dashboard/' %}active{% endif %}" href="/dashboard/">Dashboard</a><a class="nav-link {% if request.path|slice:':10' == '/workouts/' %}active{% endif %}" href="/workouts/">Workouts</a><a class="nav-link {% if request.path|slice:':9' == '/classes/' %}active{% endif %}" href="/classes/">Classes</a><a class="nav-link" href="/progress/">Progress</a><a class="nav-link" href="/attendance/">Check-in</a><a class="nav-link {% if request.path|slice:':10' == '/accounts/' and request.path|slice:'-9:' == '/profile/' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a></nav>{% endif %}
+    <div class="shell-actions"><form action="{% url 'set_language' %}" method="post"><input type="hidden" name="next" value="{{ request.path }}">{% csrf_token %}<label class="sr-only" for="language-select">{% trans "Language" %}</label><select class="language-select" id="language-select" name="language" onchange="this.form.submit()">{% get_current_language as CURRENT_LANGUAGE %}{% get_available_languages as AVAILABLE_LANGUAGES %}{% for language in AVAILABLE_LANGUAGES %}<option value="{{ language.0 }}" {% if language.0 == CURRENT_LANGUAGE %}selected{% endif %}>{{ language.0|upper }}</option>{% endfor %}</select></form>{% if request.user.is_authenticated %}<form action="{% url 'accounts:logout' %}" method="post"><input type="hidden" name="next" value="/">{% csrf_token %}<button class="logout-button" type="submit">Log out</button></form>{% else %}<a class="auth-nav-link" href="{% url 'accounts:login' %}">Sign in</a><a class="auth-nav-cta" href="{% url 'accounts:register' %}">Sign up</a>{% endif %}<button class="icon-button" type="button" @click="toggleTheme()" :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'"><span aria-hidden="true" x-text="theme === 'dark' ? '☼' : '☾'"></span></button></div>
+  </header>
+  <main class="page-wrap" id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% include 'components/toast.html' %}
+  <script src="{% static 'js/app.js' %}"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>

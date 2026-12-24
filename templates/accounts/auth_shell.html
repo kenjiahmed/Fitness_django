@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-layout" x-data="{ showPassword: false }">
+  <div class="auth-card glass glass-card reveal">
+    <a class="auth-brand" href="/ui/"><span class="brand-mark">P</span> PULSEG<span class="brand-soft">YM</span></a>
+    <div class="auth-avatar">{% if request.user.is_authenticated %}{{ request.user.first_name|default:'P'|slice:':1'|upper }}{% else %}P{% endif %}<span class="avatar-check">✓</span></div>
+    <p class="eyebrow">GYM: <span>MEMBER ACCESS</span></p>
+    {% block auth_body %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

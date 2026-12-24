@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Welcome to PulseGym{% endblock %}
+{% block content %}
+<section class="welcome-page reveal">
+  <div class="welcome-copy">
+    <p class="eyebrow">PULSEG YM / MEMBER FITNESS CLUB</p>
+    <h1>Welcome to<br><em>PulseGym.</em></h1>
+    <p class="welcome-lead">A clearer way to train, recover, and keep showing up. Your next strong session starts here.</p>
+    <div class="welcome-actions"><a class="accent-button" href="{% url 'accounts:register' %}">Create your account <span>→</span></a><a class="ghost-button" href="{% url 'accounts:login' %}">Sign in</a></div>
+    <div class="welcome-proof"><span><strong>40+</strong> guided movements</span><span><strong>24/7</strong> member access</span><span><strong>1</strong> steady rhythm</span></div>
+  </div>
+  <div class="welcome-visual" aria-label="PulseGym training overview">
+    <div class="welcome-orbit orbit-large"></div><div class="welcome-orbit orbit-small"></div>
+    <div class="welcome-panel glass"><p class="eyebrow">YOUR NEXT SESSION</p><h2>Strength<br>with intention.</h2><div class="welcome-panel-meta"><span>Upper body</span><span>45 min</span></div><div class="welcome-panel-line"><span style="width:72%"></span></div><small>72% of your weekly rhythm</small></div>
+    <div class="welcome-chip glass"><span class="status-dot"></span><span>Members are moving</span><strong>08</strong></div>
+  </div>
+</section>
+<section class="welcome-bottom reveal"><span>Built for real progress, not perfect days.</span><a href="{% url 'core:ui-showcase' %}">Explore the design system <span>↗</span></a></section>
+{% endblock %}

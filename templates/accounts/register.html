@@ -1,0 +1,7 @@
+{% extends 'accounts/auth_shell.html' %}
+{% block title %}Join PulseGym{% endblock %}
+{% block auth_body %}
+<h1>Start your rhythm</h1><p class="auth-subtitle">A focused plan for the person you are becoming.</p>
+<form method="post" class="auth-form">{% csrf_token %}{% include 'accounts/form_fields.html' with form=form %}<button class="accent-button full-button" type="submit">Create account <span>→</span></button></form>
+<div class="auth-links"><a href="{% url 'accounts:login' %}">Already a member? Sign in</a></div>
+{% endblock %}

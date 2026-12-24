@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Components"
+msgstr "Composants"
+
+msgid "Tokens"
+msgstr "Jetons"
+
+msgid "Toggle theme"
+msgstr "Changer de thème"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Offline"
+msgstr "Hors ligne"

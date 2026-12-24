@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Confirm membership | PulseGym{% endblock %}
+{% block content %}<div class="checkout-layout"><section class="glass glass-card reveal"><p class="eyebrow">MOCK CHECKOUT</p><h1>Ready for {{ plan.name }}?</h1><p class="hero-copy">Your membership begins today. This demo uses a mock card payment and creates a real subscription record.</p><div class="checkout-total"><span>Total today</span><strong>${{ plan.price|floatformat:2 }}</strong></div><form method="post">{% csrf_token %}<button class="accent-button full-button" type="submit">Confirm membership <span>✓</span></button></form><a class="auth-links" href="{% url 'memberships:plans' %}">Back to plans</a></section></div>{% endblock %}
